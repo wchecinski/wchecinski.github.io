@@ -15,6 +15,10 @@ import { areas, certifications, training, tools } from '../data/about';
         <p class="big">I'm a security analyst from Poland with 6+ years spanning cyber threat intelligence, threat hunting, detection engineering in a Purple Team, web application security and SOC operations.</p>
         <p>My work sits where adversary intelligence meets an organisation's own exposure and telemetry: profiling threat actors, prioritising vulnerabilities with EPSS, running hypothesis-driven hunts and turning what I find into detections mapped to MITRE ATT&amp;CK. I brief management as often as I write queries, and I use Python and LLM-assisted workflows to speed up the analysis.</p>
         <p>This blog is where I keep write-ups, reviews of threat reports and notes I wish I'd had when I started.</p>
+        <div class="open">
+          <b>Open to new roles</b>
+          <p>I'm open to new opportunities in threat intelligence, threat hunting and detection engineering, and happy to talk about collaboration or consulting work. If you're building a team in this space, drop me an email.</p>
+        </div>
         <div class="contact">
           <a class="pill solid" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} /><span set:html={obfuscate(SITE.email)} /></a>
           <a class="pill ghost" href={SITE.linkedin} rel="me"><Icon name="linkedin" size={18} />LinkedIn</a>
@@ -64,7 +68,10 @@ import { areas, certifications, training, tools } from '../data/about';
   .dots{width:60px;height:60px;margin-top:22px}
   .big{font-size:20px}
   .bio p:not(.big){color:var(--mute)}
-  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .open{margin-top:26px;padding:16px 20px;border-radius:6px;background:var(--tint);border-left:4px solid var(--red)}
+  .open b{display:block;font:italic 19px "Libre Baskerville",Georgia,serif;font-weight:400;color:var(--red);margin-bottom:4px}
+  .bio .open p{margin:0;color:var(--ink)}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
   .contact span{overflow-wrap:anywhere;white-space:normal}
   .contact .pill{white-space:normal;text-align:left;padding-block:8px}
   .panel{background:var(--panel)}

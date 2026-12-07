@@ -7,7 +7,7 @@ tags: [threat-intel, osint, python, project]
 draft: false
 ---
 
-I start my day from reading a lot of security news: BleepingComputer, The Record, Mandiant and Microsoft blogs, CISA alerts, etc. Going through all of them took a lot of time, and the same ransomware story often showed up five times. So I wrote [CTI News Dashboard](https://github.com/wchecinski/CTI-news) to put everything on one page. It saves me a lot of time. Duplicates are merged into a single story and the score pushes low-value news to the bottom, so most of the noise is gone before I start reading. There's a [demo with fake data](https://wchecinski.github.io/CTI-news/) if you want to click around.
+I start my day by reading a lot of security news: BleepingComputer, The Record, Mandiant and Microsoft blogs, CISA alerts and more. Going through all of them used to take a lot of time, and the same ransomware story often showed up five times. So I wrote [CTI News Dashboard](https://github.com/wchecinski/CTI-news) to put everything on one page. It saves me a lot of time. Duplicates are merged into a single story and the score pushes low-value news to the bottom, so most of the noise is gone before I start reading. There's a [demo with fake data](https://wchecinski.github.io/CTI-news/) if you want to click around.
 
 ## What it does
 
