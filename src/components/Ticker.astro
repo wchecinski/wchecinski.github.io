@@ -1,0 +1,19 @@
+---
+const words = ['Threat intelligence', 'Threat hunting', 'Detection engineering', 'MITRE ATT&CK', 'Write-ups', 'OSINT'];
+const row = [...words, ...words];
+---
+<div class="red edge-b edge-t ticker" aria-hidden="true">
+  <div class="row">
+    {row.map((w) => (
+      <span>{w}<svg viewBox="0 0 18 30" fill="#f9f8ef"><circle cx="3" cy="3" r="3"/><circle cx="9" cy="9" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="9" cy="21" r="3"/><circle cx="3" cy="27" r="3"/></svg></span>
+    ))}
+  </div>
+</div>
+
+<style>
+  .ticker{overflow:hidden;padding-block:20px;margin-block:18px;z-index:2}
+  .row{display:flex;width:max-content;animation:run 40s linear infinite}
+  span{font:italic clamp(24px,3vw,38px) "Libre Baskerville",Georgia,serif;white-space:nowrap;display:flex;align-items:center;gap:22px;padding-right:22px}
+  svg{width:22px;height:30px;flex:none}
+  @keyframes run{to{transform:translateX(-50%)}}
+</style>

@@ -1,0 +1,64 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { TYPE_LABEL, fmtDate, readingTime } from '../data/site';
+interface Props { post: CollectionEntry<'posts'> }
+const { post } = Astro.props;
+const d = post.data;
+// One motif per post type, drawn in cream on the red card.
+const motif = {
+  'write-up': 'term',
+  article: 'net',
+  thoughts: 'quote',
+  'report-review': 'doc',
+}[d.type];
+---
+<a class="post" href={`/posts/${post.id}/`} data-type={d.type} data-tags={d.tags.join('|')}>
+  <div class="art">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+      <rect width="400" height="300" fill="url(#ht-card)" opacity=".5" />
+      {motif === 'term' && (
+        <g>
+          <rect x="40" y="24" width="320" height="150" rx="6" fill="#5a0101" opacity=".55" />
+          {[180, 250, 140, 220, 90].map((w, i) => <rect x="60" y={46 + i * 24} width={w} height="9" rx="4" fill="#f9f8ef" opacity={i === 2 ? 1 : 0.45} />)}
+        </g>
+      )}
+      {motif === 'net' && (
+        <g>
+          {[[80,60,170,40],[170,40,250,90],[250,90,330,50],[250,90,210,150],[210,150,120,140],[80,60,120,140],[210,150,320,150],[330,50,320,150]].map(([a,b,c,e]) => <line x1={a} y1={b} x2={c} y2={e} stroke="#f9f8ef" stroke-width="2" opacity=".6" />)}
+          {[[80,60],[170,40],[250,90],[330,50],[210,150],[120,140],[320,150]].map(([x,y],i) => <circle cx={x} cy={y} r={i === 2 ? 14 : 8} fill="#f9f8ef" />)}
+        </g>
+      )}
+      {motif === 'quote' && (
+        <g fill="#f9f8ef">
+          <path d="M150 50c-30 10-46 34-46 64v40h48v-48h-24c0-18 10-30 30-38Z" />
+          <path d="M240 50c-30 10-46 34-46 64v40h48v-48h-24c0-18 10-30 30-38Z" opacity=".6" />
+        </g>
+      )}
+      {motif === 'doc' && (
+        <g>
+          <path d="M130 20h110l40 40v130H130Z" fill="none" stroke="#f9f8ef" stroke-width="3" />
+          <path d="M240 20v40h40" fill="none" stroke="#f9f8ef" stroke-width="3" />
+          {[0,1,2,3].map((i) => <rect x="152" y={78 + i * 22} width={[110,90,104,60][i]} height="8" rx="4" fill="#f9f8ef" opacity=".6" />)}
+          <circle cx="270" cy="160" r="26" fill="none" stroke="#f9f8ef" stroke-width="4" />
+          <path d="M289 179l22 22" stroke="#f9f8ef" stroke-width="6" stroke-linecap="round" />
+        </g>
+      )}
+    </svg>
+    <h3>{d.title}</h3>
+  </div>
+  <div class="meta"><b>{TYPE_LABEL[d.type]}{d.draft && ' (draft)'}</b><span>{fmtDate(d.date)} · {readingTime(post.body)} min</span></div>
+  <p>{d.description}</p>
+</a>
+
+<style>
+  .post{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+  .post[hidden]{display:none}
+  .art{position:relative;aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:linear-gradient(150deg,#d4241c,#8a0202)}
+  .art svg{position:absolute;inset:0;width:100%;height:100%}
+  h3{position:absolute;left:20px;right:20px;bottom:18px;color:#f9f8ef;padding-top:12px;border-top:1px solid rgba(249,248,239,.7)}
+  .post:hover .art{filter:saturate(1.15) brightness(1.05)}
+  .meta{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
+  .meta b{color:var(--red)}
+  .meta span{white-space:nowrap}
+  p{margin:6px 0 0;font-size:16px}
+</style>

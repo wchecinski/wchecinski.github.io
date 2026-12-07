@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostGrid from '../../components/PostGrid.astro';
+import { getPosts } from '../../data/site';
+const posts = await getPosts();
+---
+<Base title="Posts" description="All write-ups, articles, report reviews and notes on threat intelligence and hunting.">
+  <section class="band">
+    <div class="wrap">
+      <h1>Posts</h1>
+      <p class="lead muted">Write-ups from Hack The Box, TryHackMe and my own labs, reviews of threat reports with my commentary, and thoughts from the field.</p>
+      <PostGrid posts={posts} tags />
+    </div>
+  </section>
+</Base>
+
+<style>
+  section{padding-top:clamp(48px,6vw,80px)}
+  .lead{font-size:19px;max-width:40em;margin:16px 0 28px}
+</style>

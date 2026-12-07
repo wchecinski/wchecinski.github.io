@@ -1,0 +1,64 @@
+@import '@fontsource/libre-baskerville/400-italic.css';
+@import '@fontsource/space-grotesk/400.css';
+@import '@fontsource/space-grotesk/500.css';
+@import '@fontsource/space-grotesk/700.css';
+
+/* Cream paper + deep red, italic serif titles, brush-edged red bands. Night: same idea in deep maroon. */
+:root{color-scheme:light dark;--bg:light-dark(#f9f8ef,#160c0c);--ink:light-dark(#1c1414,#f4efe4);--mute:light-dark(#5c4f4c,#c7b9b3);--red:light-dark(#be0505,#e0261c);--red2:light-dark(#8f0303,#9c0d08);--tint:light-dark(#f1e3dc,#2a1413);--panel:light-dark(#efefef,#1f1111);--on:#f9f8ef;--line:light-dark(#d9cfc4,#3a2321);--code:light-dark(#f3efe4,#1c1010)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+:root{--brush:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 18' preserveAspectRatio='none'%3E%3Cpath d='M0 0H420V6L412 9 398 5 386 11 371 7 360 13 344 8 331 10 318 6 302 12 290 8 274 14 262 9 248 11 233 6 220 12 206 9 190 15 178 8 162 10 150 5 136 12 121 8 108 13 95 7 80 11 66 6 52 13 38 9 24 12 10 7 0 10Z'/%3E%3Cpath d='M30 11h40v1.5H30zM140 13h55v1.2h-55zM300 14h30v1.2h-30zM375 12h25v1h-25z'/%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Space Grotesk",system-ui,sans-serif;overflow-x:clip;min-height:100vh;display:flex;flex-direction:column}
+main{flex:1}
+a{color:inherit}
+img,svg,video{max-width:100%;height:auto}
+h1,h2,h3{font-family:"Libre Baskerville",Baskerville,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(36px,5.4vw,62px)}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:21px;line-height:1.25}
+p{margin:0 0 1em}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.red{background:var(--red);color:var(--on);position:relative}
+.edge-b::after,.edge-t::before{content:"";position:absolute;left:0;right:0;height:18px;background:var(--red);-webkit-mask:var(--brush) repeat-x 0 0/420px 18px;mask:var(--brush) repeat-x 0 0/420px 18px;pointer-events:none}
+.edge-b::after{bottom:-17px}
+.edge-t::before{top:-17px;transform:scaleY(-1)}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 24px;border-radius:999px;border:0;font:500 15px "Space Grotesk",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.pill.solid{background:var(--red);color:var(--on)}
+.pill.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px currentColor}
+.pill:hover{filter:brightness(1.08)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.red a:focus-visible,.red button:focus-visible{outline-color:var(--on)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 14px "Space Grotesk",sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--on)}
+.muted{color:var(--mute)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Article typography */
+.prose{max-width:72ch;font-size:18px}
+.prose h2{font-size:clamp(26px,3vw,34px);margin:2em 0 .6em}
+.prose h3{font-size:22px;margin:1.6em 0 .5em}
+.prose h2 a,.prose h3 a{text-decoration:none}
+.prose p,.prose ul,.prose ol{margin:0 0 1.1em}
+.prose li{margin-bottom:.35em}
+.prose a{color:var(--red);text-underline-offset:3px}
+.prose img{border-radius:6px;display:block;margin:1.4em 0}
+.prose blockquote{margin:1.4em 0;padding:.2em 0 .2em 1.2em;border-left:3px solid var(--red);color:var(--mute);font-style:italic}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2.4em 0}
+.prose table{width:100%;border-collapse:collapse;font-size:16px;display:block;overflow-x:auto}
+.prose th,.prose td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line)}
+.prose th{font-weight:700}
+.prose :not(pre)>code{font:.88em ui-monospace,"Cascadia Code",Consolas,monospace;background:var(--code);padding:.1em .35em;border-radius:4px;overflow-wrap:anywhere}
+.prose pre{font:14.5px/1.6 ui-monospace,"Cascadia Code",Consolas,monospace;padding:18px 20px;border-radius:8px;overflow-x:auto;border:1px solid var(--line);margin:1.4em 0}
+.astro-code,.astro-code span{color:light-dark(var(--shiki-light),var(--shiki-dark));background-color:light-dark(var(--shiki-light-bg),var(--shiki-dark-bg))}
+.astro-code{background-color:var(--code)!important}
+.astro-code span{background-color:transparent}
+.callout{margin:1.4em 0;padding:14px 18px;border-radius:6px;background:var(--tint);border-left:4px solid var(--red)}
+.callout>strong:first-child{display:block;font:italic 17px "Libre Baskerville",Georgia,serif;color:var(--red);margin-bottom:2px}
+.callout p:last-child{margin:0}
+details.spoiler{margin:1.4em 0;border:1.5px dashed var(--red);border-radius:6px;padding:10px 16px}
+details.spoiler summary{cursor:pointer;font-weight:700;color:var(--red);min-height:32px}

@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Not found" description="This page does not exist.">
+  <section class="band">
+    <div class="wrap nf">
+      <p class="code">404</p>
+      <div>
+        <h1>No hits for this query</h1>
+        <p class="muted">The page you hunted for doesn't exist, or it moved. The trail goes cold here.</p>
+        <div class="cta"><a class="pill solid" href="/">Back home</a><a class="pill ghost" href="/posts/">Browse posts</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;padding-block:clamp(24px,6vw,80px)}
+  .code{font:italic clamp(96px,16vw,200px)/1 "Libre Baskerville",Georgia,serif;color:var(--red);margin:0}
+  p.muted{font-size:19px;margin:16px 0 26px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:600px){.nf{grid-template-columns:minmax(0,1fr)}}
+</style>

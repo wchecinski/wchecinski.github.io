@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Ticker from '../components/Ticker.astro';
+import PostGrid from '../components/PostGrid.astro';
+import { getPosts } from '../data/site';
+import { areas } from '../data/about';
+const posts = await getPosts();
+const latest = posts.slice(0, 6);
+---
+<Base>
+  <Hero />
+  <Ticker />
+
+  <section class="band" id="latest">
+    <div class="wrap">
+      <div class="head">
+        <h2>Latest posts</h2>
+        {posts.length > 6 && <a class="pill ghost" href="/posts/">All {posts.length} posts</a>}
+      </div>
+      <PostGrid posts={latest} />
+    </div>
+  </section>
+
+  <section class="band about">
+    <div class="wrap grid">
+      <div>
+        <h2>About me</h2>
+        <svg class="dots" viewBox="0 0 18 30" fill="var(--red)" aria-hidden="true"><circle cx="3" cy="3" r="3"/><circle cx="9" cy="9" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="9" cy="21" r="3"/><circle cx="3" cy="27" r="3"/></svg>
+      </div>
+      <div>
+        <p class="big">Security analyst with 6+ years across SOC operations, web application pentesting, Purple Team, threat intelligence and exposure management. I connect what adversaries do with what an organisation can actually see and fix.</p>
+        <div class="areas">
+          {areas.map((a) => <div><b>{a.name}</b><span>{a.text}</span></div>)}
+        </div>
+        <a class="pill solid more" href="/about/">More about me</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+  .about{background:var(--panel)}
+  .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+  .dots{width:60px;height:60px;margin-top:22px}
+  .big{font-size:19px}
+  .areas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;margin-top:22px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+  .areas div{background:var(--bg);padding:18px 20px}
+  .areas b{display:block;color:var(--red);font:italic 18px "Libre Baskerville",Georgia,serif;font-weight:400;margin-bottom:4px}
+  .areas span{font-size:15px;color:var(--mute)}
+  .more{margin-top:26px}
+  @media(max-width:720px){.grid{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:600px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>

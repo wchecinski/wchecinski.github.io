@@ -1,0 +1,58 @@
+---
+// Threat-actor link graph, drawn at build time. The bottom-right corner stays empty for the "Blog!" stamp.
+const N = [
+  { x: 300, y: 240, r: 58, l: 'Threat actor' },
+  { x: 120, y: 110, r: 30, l: 'Infostealer' },
+  { x: 470, y: 95, r: 30, l: 'C2 server' },
+  { x: 480, y: 250, r: 26, l: 'CVE-2026-xxxx' },
+  { x: 110, y: 330, r: 28, l: 'Phishing' },
+  { x: 300, y: 62, r: 20, l: 'Domain' },
+  { x: 180, y: 438, r: 20, l: 'Victim: finance' },
+  { x: 330, y: 440, r: 20, l: 'Victim: pharma' },
+];
+const E: [number, number][] = [[0,1],[0,2],[0,3],[0,4],[1,5],[2,5],[3,7],[4,6],[0,6],[1,4],[0,7]];
+---
+<section class="band">
+  <div class="wrap hero">
+    <div>
+      <h1>Notes from the hunt</h1>
+      <p class="lead">I'm Wojciech, a threat intelligence and hunting analyst. Here I write up labs and Hack The Box machines, review threat reports and share what I learn turning adversary intel into hunts and detections.</p>
+      <div class="cta"><a class="pill solid" href="/posts/">Read posts</a><a class="pill ghost" href="/about/">About me</a></div>
+    </div>
+    <div class="stamp" role="img" aria-label="Link graph: a threat actor connected to an infostealer, a C2 server, a CVE, phishing and two victims">
+      <svg viewBox="0 0 600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <defs><pattern id="ht" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.2" fill="var(--red)" opacity=".28" /></pattern></defs>
+        <rect width="600" height="500" fill="url(#ht)" />
+        {E.map(([a, b]) => (
+          <line x1={N[a].x} y1={N[a].y} x2={N[b].x} y2={N[b].y} stroke="var(--red)" stroke-width={a === 0 ? 3 : 1.6} stroke-dasharray={a === 0 ? undefined : '6 5'} />
+        ))}
+        {N.map((n, i) => (
+          <g>
+            <circle cx={n.x + 4} cy={n.y + 5} r={n.r} fill="var(--red2)" opacity=".35" />
+            <circle cx={n.x} cy={n.y} r={n.r} fill={i === 0 ? 'var(--red)' : 'var(--bg)'} stroke="var(--red)" stroke-width="3" />
+            {i > 0 && <text x={n.x} y={n.y < 120 ? n.y - n.r - 10 : n.y + n.r + 20} text-anchor="middle">{n.l}</text>}
+          </g>
+        ))}
+        <g transform="translate(300 228)" fill="#f9f8ef">
+          <circle cx="0" cy="-14" r="16" />
+          <path d="M-30 30c4-22 16-30 30-30s26 8 30 30z" />
+          <path d="M-22-12c4-22 40-22 44 0-10-6-34-6-44 0z" opacity=".75" />
+        </g>
+        <text class="big" x="300" y="324" text-anchor="middle">Threat actor</text>
+      </svg>
+      <div class="badge">Blog!</div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center;padding-top:clamp(24px,4vw,40px)}
+  .lead{font-size:19px;color:var(--mute);max-width:34em;margin-top:22px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+  .stamp{position:relative;aspect-ratio:6/5;border-radius:6px;background:var(--tint);overflow:hidden}
+  .stamp svg{position:absolute;inset:0;width:100%;height:100%}
+  text{font:500 14px "Space Grotesk",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--tint);stroke-width:4px}
+  .big{font:italic 16px "Libre Baskerville",Georgia,serif}
+  .badge{position:absolute;right:14px;bottom:14px;width:96px;height:96px;border-radius:50%;background:var(--bg);border:2px solid var(--red);display:grid;place-items:center;font:italic 19px "Libre Baskerville",Georgia,serif;color:var(--red);transform:rotate(-8deg)}
+  @media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}.badge{width:76px;height:76px;font-size:16px}}
+</style>

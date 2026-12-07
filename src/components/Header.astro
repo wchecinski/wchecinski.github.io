@@ -1,0 +1,50 @@
+---
+import Icon from './Icons.astro';
+import { SITE } from '../data/site';
+const path = Astro.url.pathname;
+const links = [
+  { href: '/', label: 'Home', on: path === '/' },
+  { href: '/posts/', label: 'Posts', on: path.startsWith('/posts') },
+  { href: '/about/', label: 'About', on: path.startsWith('/about') },
+];
+---
+<a class="skip" href="#main">Skip to content</a>
+<header class="red band edge-b">
+  <nav class="wrap" aria-label="Main">
+    <a class="logo" href="/"><Icon name="logo" size={34} />{SITE.short}</a>
+    <ul>
+      {links.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    <div class="icons">
+      <a href={SITE.github} aria-label="GitHub" rel="me"><Icon name="github" /></a>
+      <a href={SITE.linkedin} aria-label="LinkedIn" rel="me"><Icon name="linkedin" /></a>
+      <button type="button" id="theme" aria-label="Switch colour theme"><Icon name="theme" /></button>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const btn = document.getElementById('theme');
+  btn?.addEventListener('click', () => {
+    const root = document.documentElement;
+    const cur = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    const next = cur === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+  });
+</script>
+
+<style>
+  .skip{position:absolute;left:16px;top:-60px;z-index:20;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:6px}
+  .skip:focus{top:12px}
+  header{z-index:5;padding-block:14px}
+  nav{display:flex;align-items:center;gap:clamp(12px,3vw,36px);flex-wrap:wrap}
+  .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:italic 20px "Libre Baskerville",Georgia,serif;margin-right:auto}
+  ul{display:flex;gap:clamp(14px,2.4vw,32px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+  ul a{text-decoration:none;font-weight:700;font-size:15px;padding:10px 0;display:inline-block;text-underline-offset:6px}
+  ul a:hover,ul a[aria-current]{text-decoration:underline;text-decoration-thickness:2px}
+  .icons{display:flex;gap:4px;align-items:center}
+  .icons a,.icons button{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--on);background:transparent;border:0;cursor:pointer}
+  .icons a:hover,.icons button:hover{background:rgba(249,248,239,.16)}
+  @media(max-width:600px){.logo{font-size:18px}nav{gap:4px 14px}.icons{margin-left:-8px}}
+</style>

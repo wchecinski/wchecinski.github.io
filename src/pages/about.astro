@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icons.astro';
+import { SITE, obfuscate } from '../data/site';
+import { areas, certifications, training, tools } from '../data/about';
+---
+<Base title="About" description="Wojciech Chęciński: threat intelligence and threat hunting analyst. Background, focus areas, certifications and tools.">
+  <section class="band intro">
+    <div class="wrap grid">
+      <div>
+        <h1>Hi, I'm Wojciech</h1>
+        <svg class="dots" viewBox="0 0 18 30" fill="var(--red)" aria-hidden="true"><circle cx="3" cy="3" r="3"/><circle cx="9" cy="9" r="3"/><circle cx="15" cy="15" r="3"/><circle cx="9" cy="21" r="3"/><circle cx="3" cy="27" r="3"/></svg>
+      </div>
+      <div class="bio">
+        <p class="big">I'm a security analyst from Poland with 6+ years spanning cyber threat intelligence, threat hunting, detection engineering in a Purple Team, web application security and SOC operations.</p>
+        <p>My work sits where adversary intelligence meets an organisation's own exposure and telemetry: profiling threat actors, prioritising vulnerabilities with EPSS, running hypothesis-driven hunts and turning what I find into detections mapped to MITRE ATT&amp;CK. I brief management as often as I write queries, and I use Python and LLM-assisted workflows to speed up the analysis.</p>
+        <p>This blog is where I keep write-ups, reviews of threat reports and notes I wish I'd had when I started.</p>
+        <div class="contact">
+          <a class="pill solid" href={`mailto:${SITE.email}`}><Icon name="mail" size={18} /><span set:html={obfuscate(SITE.email)} /></a>
+          <a class="pill ghost" href={SITE.linkedin} rel="me"><Icon name="linkedin" size={18} />LinkedIn</a>
+          <a class="pill ghost" href={SITE.github} rel="me"><Icon name="github" size={18} />GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band panel">
+    <div class="wrap">
+      <h2>What I work on</h2>
+      <div class="areas">
+        {areas.map((a) => <div><b>{a.name}</b><span>{a.text}</span></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap two">
+      <div>
+        <h2>Certifications</h2>
+        <ul class="certs">
+          {certifications.map((c) => <li><span class="n">{c.name}</span><span class="m">{c.issuer}</span><span class="y">{c.date}</span></li>)}
+        </ul>
+        <h3 class="sub">Training</h3>
+        <ul class="certs">
+          {training.map((c) => <li><span class="n">{c.name}</span><span class="m">{c.issuer}</span></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2>Tools I use</h2>
+        {tools.map((g) => (
+          <div class="tools">
+            <h3>{g.group}</h3>
+            <ul>{g.items.map((t) => <li>{t}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro{padding-top:clamp(48px,6vw,88px)}
+  .grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,72px)}
+  .dots{width:60px;height:60px;margin-top:22px}
+  .big{font-size:20px}
+  .bio p:not(.big){color:var(--mute)}
+  .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+  .contact span{overflow-wrap:anywhere;white-space:normal}
+  .contact .pill{white-space:normal;text-align:left;padding-block:8px}
+  .panel{background:var(--panel)}
+  .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:26px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+  .areas div{background:var(--bg);padding:20px}
+  .areas b{display:block;color:var(--red);font:italic 19px "Libre Baskerville",Georgia,serif;font-weight:400;margin-bottom:6px}
+  .areas span{font-size:15px;color:var(--mute)}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+  .certs{list-style:none;padding:0;margin:20px 0 0;border-top:2px solid var(--ink)}
+  .certs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 0;border-bottom:1px solid var(--line)}
+  .certs .n{font-weight:700}
+  .certs .m{grid-column:1;color:var(--mute);font-size:15px}
+  .certs .y{grid-row:1/3;grid-column:2;color:var(--red);font-weight:500;white-space:nowrap;font-size:15px}
+  .sub{margin-top:36px}
+  .tools{margin-top:22px}
+  .tools h3{font-size:19px;margin-bottom:10px}
+  .tools ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+  .tools li{padding:6px 14px;border-radius:999px;background:var(--tint);font-size:15px}
+  @media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:720px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
+  @media(max-width:480px){.areas{grid-template-columns:minmax(0,1fr)}}
+</style>
