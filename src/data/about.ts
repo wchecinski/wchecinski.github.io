@@ -9,6 +9,7 @@ export const areas = [
 
 export const certifications = [
   { name: 'CISSP', issuer: 'ISC2', date: 'in progress' },
+  { name: 'AI Red Teamer (learning path)', issuer: 'Hack The Box', date: 'in progress' },
   { name: 'Certified Threat Intelligence Analyst (CTIA)', issuer: 'EC-Council', date: '2026' },
   { name: 'Certified Web Exploitation Specialist (learning path)', issuer: 'Hack The Box', date: '2026' },
   { name: 'Certified Analyst Lab', issuer: 'Recorded Future University', date: '2024' },
