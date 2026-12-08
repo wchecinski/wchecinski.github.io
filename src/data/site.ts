@@ -9,6 +9,8 @@ export const SITE = {
   github: 'https://github.com/wchecinski',
   linkedin: 'https://www.linkedin.com/in/wojciech-checinski',
   email: 'wojciech.checinski98@gmail.com',
+  // Cloudflare Web Analytics beacon token (public by design, it ships in every page). Empty = no analytics.
+  cfAnalyticsToken: '3f201e781d8d40a8835fc61314e91a09',
 };
 
 export const TYPE_LABEL: Record<CollectionEntry<'posts'>['data']['type'], string> = {
