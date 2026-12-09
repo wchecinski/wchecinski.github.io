@@ -4,6 +4,8 @@ import { z } from 'astro/zod';
 
 export const POST_TYPES = ['write-up', 'article', 'thoughts', 'report-review'] as const;
 
+const sourceSchema = z.object({ title: z.string(), publisher: z.string(), url: z.string().url().optional() });
+
 const posts = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/posts' }),
   schema: z.object({
@@ -21,10 +23,11 @@ const posts = defineCollection({
     difficulty: z.enum(['Easy', 'Medium', 'Hard', 'Insane']).optional(),
     os: z.string().optional(),
     attack: z.array(z.string()).default([]),
-    // report reviews
+    // report reviews: one source or a list of sources
     source: z
-      .object({ title: z.string(), publisher: z.string(), url: z.string().url().optional() })
-      .optional(),
+      .union([sourceSchema, z.array(sourceSchema)])
+      .optional()
+      .transform((s) => (s === undefined ? [] : Array.isArray(s) ? s : [s])),
   }),
 });
 
