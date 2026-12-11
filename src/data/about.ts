@@ -5,6 +5,7 @@ export const areas = [
   { name: 'Threat hunting', text: 'Hypothesis-driven hunts in KQL and SPL across endpoint, network, email and M365 telemetry.' },
   { name: 'Detection engineering', text: 'Detections mapped to MITRE ATT&CK, written in Sigma and validated with Atomic Red Team.' },
   { name: 'Exposure management', text: 'CVE prioritisation with EPSS, attack-path analysis and the external attack surface.' },
+  { name: 'AI security', text: 'Agentic attack frameworks, AI red teaming and how LLM-driven tools fail, tested in my home lab.' },
 ];
 
 export const certifications = [

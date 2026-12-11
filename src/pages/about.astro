@@ -14,6 +14,7 @@ import { areas, certifications, training, tools } from '../data/about';
       <div class="bio">
         <p class="big">I'm a security analyst from Poland with 6+ years spanning cyber threat intelligence, threat hunting, detection engineering in a Purple Team, web application security and SOC operations.</p>
         <p>My work sits where adversary intelligence meets an organisation's own exposure and telemetry: profiling threat actors, prioritising vulnerabilities with EPSS, running hypothesis-driven hunts and turning what I find into detections mapped to MITRE ATT&amp;CK. I brief management as often as I write queries, and I use Python and LLM-assisted workflows to speed up the analysis.</p>
+        <p>Lately most of my spare time goes into AI security. I'm working through Hack The Box's AI Red Teamer path, following how attackers put agentic frameworks like ARTEX to work, and running AI pentest agents against targets in my own lab to see where they help and where they make things up.</p>
         <p>This blog is where I keep write-ups, reviews of threat reports and notes I wish I'd had when I started.</p>
         <div class="open">
           <b>Open to new roles</b>
@@ -75,7 +76,7 @@ import { areas, certifications, training, tools } from '../data/about';
   .contact span{overflow-wrap:anywhere;white-space:normal}
   .contact .pill{white-space:normal;text-align:left;padding-block:8px}
   .panel{background:var(--panel)}
-  .areas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin-top:26px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
+  .areas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:26px;background:var(--line);border:2px solid var(--line);border-radius:6px;overflow:hidden}
   .areas div{background:var(--bg);padding:20px}
   .areas b{display:block;color:var(--red);font:italic 19px "Libre Baskerville",Georgia,serif;font-weight:400;margin-bottom:6px}
   .areas span{font-size:15px;color:var(--mute)}
@@ -90,7 +91,7 @@ import { areas, certifications, training, tools } from '../data/about';
   .tools h3{font-size:19px;margin-bottom:10px}
   .tools ul{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
   .tools li{padding:6px 14px;border-radius:999px;background:var(--tint);font-size:15px}
-  @media(max-width:900px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:1100px){.areas{grid-template-columns:repeat(2,minmax(0,1fr))}.areas div:last-child{grid-column:1/-1}}
   @media(max-width:720px){.grid,.two{grid-template-columns:minmax(0,1fr)}}
   @media(max-width:480px){.areas{grid-template-columns:minmax(0,1fr)}}
 </style>
